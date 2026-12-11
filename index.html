@@ -1,11 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    ようこそ私のページへ
-</body>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ジャンプしてコインを集めながらゴールを目指す横スクロールアクションゲーム"
+    />
+    <title>そらいろアドベンチャー</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">SIDE-SCROLLING MINI GAME</p>
+          <h1>そらいろアドベンチャー</h1>
+        </div>
+        <button class="restart-button" id="restart" type="button">最初から</button>
+      </header>
+
+      <section class="game-card" aria-label="ゲーム">
+        <div class="hud" aria-live="polite">
+          <div class="hud-item">
+            <span class="hud-label">コイン</span>
+            <span class="hud-value" id="coin-count">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">ライフ</span>
+            <span class="hud-value" id="lives">♥ ♥ ♥</span>
+          </div>
+          <p class="game-message" id="message">コインを集めて、旗のあるゴールへ！</p>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas
+            id="game"
+            width="960"
+            height="540"
+            aria-label="横スクロールアクションゲーム。左右キーで移動、スペースキーでジャンプします。"
+            role="img"
+          ></canvas>
+        </div>
+
+        <div class="mobile-controls" aria-label="タッチ操作">
+          <button class="control-button" type="button" data-control="left" aria-label="左へ移動">←</button>
+          <button class="control-button jump-button" type="button" data-control="jump" aria-label="ジャンプ">ジャンプ</button>
+          <button class="control-button" type="button" data-control="right" aria-label="右へ移動">→</button>
+        </div>
+      </section>
+
+      <footer class="game-footer">
+        <p><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> 移動 <span>・</span> <kbd>Space</kbd> / <kbd>↑</kbd> ジャンプ</p>
+        <p>コインを集めて、トゲと谷を避けよう。</p>
+      </footer>
+    </main>
+  </body>
 </html>
